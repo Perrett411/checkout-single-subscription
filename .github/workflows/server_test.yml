@@ -29,6 +29,8 @@ jobs:
           PRICE: ${{ secrets.TEST_PRICE }}
           BASIC_PRICE: ${{ secrets.TEST_BASIC_PRICE }}
           PREMIUM_PRICE: ${{ secrets.TEST_PREMIUM_PRICE }}
+          SERVER_TYPE: ${{ inputs.server_type }}
+          SERVER_IMAGE: ${{ inputs.server_image }}
         run: |
           source sample-ci/helpers.sh
           setup_dependencies
@@ -41,7 +43,7 @@ jobs:
           PRO_PRICE_ID=${PREMIUM_PRICE}
           EOF
 
-          configure_docker_compose_for_integration . "${{ inputs.server_type }}" ../../client "${{ inputs.server_image }}"
+          configure_docker_compose_for_integration . "$SERVER_TYPE" ../../client "$SERVER_IMAGE"
 
           docker compose up -d && wait_web_server
           docker compose exec -T runner bundle exec rspec spec/server_spec.rb
